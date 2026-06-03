@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专注番茄钟 - Focus Pomodoro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2C3E50 0%, #1a1a2e 100%);
+            transition: background 0.5s ease;
+        }
+
+        body.rest-mode {
+            background: linear-gradient(135deg, #1E8449 0%, #1a1a2e 100%);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            color: #2C3E50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #7F8C8D;
+            margin-bottom: 30px;
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .phase-indicator.focus {
+            background: #FDEDEC;
+            color: #E74C3C;
+        }
+
+        .phase-indicator.break {
+            background: #E8F8F5;
+            color: #27AE60;
+        }
+
+        .timer-display {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+        }
+
+        .timer-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-circle::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: 4px solid #ECF0F1;
+        }
+
+        .timer-circle.focus::before {
+            border-color: #E74C3C;
+        }
+
+        .timer-circle.break::before {
+            border-color: #27AE60;
+        }
+
+        .timer-progress {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+        }
+
+        .timer-progress circle {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .timer-progress.focus circle {
+            stroke: #E74C3C;
+        }
+
+        .timer-progress.break circle {
+            stroke: #27AE60;
+        }
+
+        .timer-text {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+            font-variant-numeric: tabular-nums;
+            z-index: 1;
+        }
+
+        .timer-label {
+            font-size: 0.85rem;
+            color: #95A5A6;
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #C0392B;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: #ECF0F1;
+            color: #2C3E50;
+        }
+
+        .btn-secondary:hover {
+            background: #BDC3C7;
+        }
+
+        .btn-reset {
+            background: #95A5A6;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .btn-reset:hover {
+            background: #7F8C8D;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ECF0F1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #E74C3C;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #95A5A6;
+            margin-top: 5px;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.success {
+            background: #E8F8F5;
+            color: #27AE60;
+            display: block;
+        }
+
+        .message.info {
+            background: #EBF5FB;
+            color: #3498DB;
+            display: block;
+        }
+
+        /* 动画效果 */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer-circle.running {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* 提示音动画 */
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🍅 专注番茄钟</h1>
+        <p class="subtitle">保持专注，高效学习</p>
+
+        <div class="phase-indicator focus" id="phaseIndicator">专注中</div>
+
+        <div class="timer-display">
+            <div class="timer-circle focus" id="timerCircle">
+                <svg class="timer-progress focus" id="timerProgress" viewBox="0 0 100 100">
+                    <circle id="progressCircle" cx="50" cy="50" r="45"
+                            stroke-dasharray="283" stroke-dashoffset="0"/>
+                </svg>
+                <div>
+                    <div class="timer-text" id="timerText">25:00</div>
+                    <div class="timer-label" id="timerLabel">专注时间</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn">开始</button>
+            <button class="btn btn-secondary" id="pauseBtn" style="display: none;">暂停</button>
+            <button class="btn btn-reset" id="resetBtn">重置</button>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="todayCount">0</div>
+                <div class="stat-label">今日完成</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">累计完成</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 配置常量
+        const FOCUS_TIME = 25 * 60;  // 25分钟（秒）
+        const BREAK_TIME = 5 * 60;    // 5分钟（秒）
+        const CIRCUMFERENCE = 2 * Math.PI * 45;  // 进度圈周长
+
+        // 状态变量
+        let isRunning = false;
+        let isFocusPhase = true;
+        let timeRemaining = FOCUS_TIME;
+        let timerInterval = null;
+        let todayDate = new Date().toDateString();
+
+        // DOM元素
+        const timerText = document.getElementById('timerText');
+        const timerLabel = document.getElementById('timerLabel');
+        const timerCircle = document.getElementById('timerCircle');
+        const progressCircle = document.getElementById('progressCircle');
+        const phaseIndicator = document.getElementById('phaseIndicator');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const todayCountEl = document.getElementById('todayCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const messageEl = document.getElementById('message');
+        const body = document.body;
+
+        // 初始化
+        function init() {
+            loadStats();
+            updateDisplay();
+            updateProgress();
+
+            // 检查日期是否变化
+            checkDateChange();
+        }
+
+        // 加载统计数据
+        function loadStats() {
+            const stats = getStats();
+
+            // 检查是否是今天
+            if (stats.lastDate !== todayDate) {
+                stats.todayCount = 0;
+                stats.lastDate = todayDate;
+                saveStats(stats);
+            }
+
+            todayCountEl.textContent = stats.todayCount;
+            totalCountEl.textContent = stats.totalCount;
+        }
+
+        // 获取统计数据
+        function getStats() {
+            const defaultStats = {
+                todayCount: 0,
+                totalCount: 0,
+                lastDate: todayDate
+            };
+
+            try {
+                const stored = localStorage.getItem('pomodoroStats');
+                return stored ? JSON.parse(stored) : defaultStats;
+            } catch {
+                return defaultStats;
+            }
+        }
+
+        // 保存统计数据
+        function saveStats(stats) {
+            try {
+                localStorage.setItem('pomodoroStats', JSON.stringify(stats));
+            } catch (e) {
+                console.warn('无法保存统计数据:', e);
+            }
+        }
+
+        // 检查日期变化
+        function checkDateChange() {
+            const stats = getStats();
+            if (stats.lastDate !== todayDate) {
+                stats.todayCount = 0;
+                stats.lastDate = todayDate;
+                saveStats(stats);
+                todayCountEl.textContent = 0;
+            }
+        }
+
+        // 格式化时间
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // 更新显示
+        function updateDisplay() {
+            timerText.textContent = formatTime(timeRemaining);
+
+            if (isFocusPhase) {
+                timerLabel.textContent = '专注时间';
+                phaseIndicator.textContent = '专注中';
+                phaseIndicator.className = 'phase-indicator focus';
+                timerCircle.className = 'timer-circle focus';
+                progressCircle.parentElement.className = 'timer-progress focus';
+            } else {
+                timerLabel.textContent = '休息时间';
+                phaseIndicator.textContent = '休息中';
+                phaseIndicator.className = 'phase-indicator break';
+                timerCircle.className = 'timer-circle break';
+                progressCircle.parentElement.className = 'timer-progress break';
+            }
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const totalTime = isFocusPhase ? FOCUS_TIME : BREAK_TIME;
+            const progress = (totalTime - timeRemaining) / totalTime;
+            const offset = CIRCUMFERENCE * (1 - progress);
+            progressCircle.style.strokeDasharray = CIRCUMFERENCE;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        // 开始计时
+        function startTimer() {
+            if (isRunning) return;
+
+            isRunning = true;
+            startBtn.style.display = 'none';
+            pauseBtn.style.display = 'inline-block';
+            timerCircle.classList.add('running');
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                updateProgress();
+
+                if (timeRemaining <= 0) {
+                    completePhase();
+                }
+            }, 1000);
+        }
+
+        // 暂停计时
+        function pauseTimer() {
+            if (!isRunning) return;
+
+            isRunning = false;
+            clearInterval(timerInterval);
+            startBtn.style.display = 'inline-block';
+            pauseBtn.style.display = 'none';
+            timerCircle.classList.remove('running');
+        }
+
+        // 重置计时
+        function resetTimer() {
+            pauseTimer();
+            isFocusPhase = true;
+            timeRemaining = FOCUS_TIME;
+            updateDisplay();
+            updateProgress();
+            body.classList.remove('rest-mode');
+            hideMessage();
+        }
+
+        // 完成阶段
+        function completePhase() {
+            pauseTimer();
+            playNotification();
+
+            if (isFocusPhase) {
+                // 完成专注阶段
+                const stats = getStats();
+                stats.todayCount++;
+                stats.totalCount++;
+                saveStats(stats);
+                todayCountEl.textContent = stats.todayCount;
+                totalCountEl.textContent = stats.totalCount;
+
+                showMessage('太棒了！专注完成，休息一下吧！', 'success');
+                isFocusPhase = false;
+                timeRemaining = BREAK_TIME;
+                body.classList.add('rest-mode');
+            } else {
+                // 完成休息阶段
+                showMessage('休息结束！准备开始下一个番茄钟吧！', 'info');
+                isFocusPhase = true;
+                timeRemaining = FOCUS_TIME;
+                body.classList.remove('rest-mode');
+            }
+
+            updateDisplay();
+            updateProgress();
+        }
+
+        // 显示消息
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+        }
+
+        // 隐藏消息
+        function hideMessage() {
+            messageEl.className = 'message';
+        }
+
+        // 播放提示音
+        function playNotification() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+
+                // 播放3次
+                setTimeout(() => {
+                    const osc2 = audioContext.createOscillator();
+                    const gain2 = audioContext.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(audioContext.destination);
+                    osc2.frequency.value = 800;
+                    osc2.type = 'sine';
+                    gain2.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    osc2.start(audioContext.currentTime);
+                    osc2.stop(audioContext.currentTime + 0.5);
+                }, 200);
+
+                setTimeout(() => {
+                    const osc3 = audioContext.createOscillator();
+                    const gain3 = audioContext.createGain();
+                    osc3.connect(gain3);
+                    gain3.connect(audioContext.destination);
+                    osc3.frequency.value = 1000;
+                    osc3.type = 'sine';
+                    gain3.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain3.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    osc3.start(audioContext.currentTime);
+                    osc3.stop(audioContext.currentTime + 0.5);
+                }, 400);
+            } catch (e) {
+                console.warn('无法播放提示音:', e);
+            }
+        }
+
+        // 事件绑定
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        // 初始化应用
+        init();
+    </script>
+</body>
+</html>
