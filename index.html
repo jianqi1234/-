@@ -3,8 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>专注番茄钟 - Focus Pomodoro</title>
+    <title>多功能工作台</title>
     <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,79 +30,542 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+        }
+
+        /* 侧边导航 */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform var(--transition-normal);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            display: flex;
             align-items: center;
-            background: linear-gradient(135deg, #2C3E50 0%, #1a1a2e 100%);
-            transition: background 0.5s ease;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+            text-decoration: none;
         }
 
-        body.rest-mode {
-            background: linear-gradient(135deg, #1E8449 0%, #1a1a2e 100%);
+        .nav-item:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+            transform: translateX(4px);
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
+        .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
         }
 
-        .title {
-            font-size: 1.8rem;
-            color: #2C3E50;
-            margin-bottom: 10px;
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-item span {
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .sidebar-footer {
+            padding: 16px 12px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            min-height: 100vh;
+            transition: margin-left var(--transition-normal);
+        }
+
+        /* 顶部工具栏 */
+        .top-bar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
             font-weight: 600;
         }
 
-        .subtitle {
-            font-size: 0.9rem;
-            color: #7F8C8D;
-            margin-bottom: 30px;
-        }
-
-        .phase-indicator {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+        .tool-badge {
+            padding: 4px 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
             font-weight: 500;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8125rem;
+        }
+
+        /* 页面内容 */
+        .page-container {
+            padding: 24px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: all var(--transition-fast);
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
-            transition: all 0.3s ease;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .phase-indicator.focus {
-            background: #FDEDEC;
-            color: #E74C3C;
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
         }
 
-        .phase-indicator.break {
-            background: #E8F8F5;
-            color: #27AE60;
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 23, 42, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-left: 16px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* 消息提示 */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            padding: 16px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast.success {
+            background-color: rgba(16, 185, 129, 0.15);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.error {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .toast.warning {
+            background-color: rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .toast.info {
+            background-color: rgba(59, 130, 246, 0.15);
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 23, 42, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            min-width: 400px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95) translateY(20px);
+            transition: all var(--transition-fast);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-dark);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .form-check-label {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .empty-state-desc {
+            font-size: 0.9375rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .modal {
+                min-width: 90vw;
+                margin: 16px;
+            }
+        }
+
+        /* 番茄钟工具样式 */
+        .pomodoro-container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .timer-display {
             position: relative;
-            width: 250px;
-            height: 250px;
-            margin: 0 auto 30px;
+            width: 280px;
+            height: 280px;
+            margin: 30px auto;
         }
 
         .timer-circle {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: #fff;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: conic-gradient(from 0deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
         }
 
         .timer-circle::before {
@@ -94,116 +574,41 @@
             width: 90%;
             height: 90%;
             border-radius: 50%;
-            border: 4px solid #ECF0F1;
+            background-color: var(--bg-card);
         }
 
-        .timer-circle.focus::before {
-            border-color: #E74C3C;
-        }
-
-        .timer-circle.break::before {
-            border-color: #27AE60;
-        }
-
-        .timer-progress {
-            position: absolute;
-            width: 90%;
-            height: 90%;
-            border-radius: 50%;
-        }
-
-        .timer-progress circle {
-            fill: none;
-            stroke-width: 4;
-            stroke-linecap: round;
-            transform: rotate(-90deg);
-            transform-origin: center;
-            transition: stroke-dashoffset 0.5s ease;
-        }
-
-        .timer-progress.focus circle {
-            stroke: #E74C3C;
-        }
-
-        .timer-progress.break circle {
-            stroke: #27AE60;
-        }
-
-        .timer-text {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: #2C3E50;
-            font-variant-numeric: tabular-nums;
+        .timer-content {
+            position: relative;
             z-index: 1;
         }
 
+        .timer-text {
+            font-size: 4rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+        }
+
         .timer-label {
-            font-size: 0.85rem;
-            color: #95A5A6;
-            margin-top: 5px;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
         }
 
-        .controls {
+        .pomodoro-controls {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 16px;
+            margin-top: 30px;
         }
 
-        .btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            outline: none;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .btn-primary {
-            background: #E74C3C;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #C0392B;
-            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
-        }
-
-        .btn-secondary {
-            background: #ECF0F1;
-            color: #2C3E50;
-        }
-
-        .btn-secondary:hover {
-            background: #BDC3C7;
-        }
-
-        .btn-reset {
-            background: #95A5A6;
-            color: white;
-            padding: 12px 20px;
-        }
-
-        .btn-reset:hover {
-            background: #7F8C8D;
-        }
-
-        .stats {
+        .pomodoro-stats {
             display: flex;
             justify-content: center;
-            gap: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ECF0F1;
+            gap: 48px;
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
         }
 
         .stat-item {
@@ -213,179 +618,1143 @@
         .stat-value {
             font-size: 2rem;
             font-weight: 700;
-            color: #E74C3C;
+            color: var(--primary-color);
         }
 
         .stat-label {
-            font-size: 0.8rem;
-            color: #95A5A6;
-            margin-top: 5px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
 
-        .message {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            display: none;
-        }
-
-        .message.success {
-            background: #E8F8F5;
-            color: #27AE60;
-            display: block;
-        }
-
-        .message.info {
-            background: #EBF5FB;
-            color: #3498DB;
-            display: block;
-        }
-
-        /* 动画效果 */
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(99, 102, 241, 0); }
         }
 
-        .timer-circle.running {
-            animation: pulse 2s ease-in-out infinite;
+        /* 待办清单样式 */
+        .todo-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
-        /* 提示音动画 */
-        @keyframes ring {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(15deg); }
-            75% { transform: rotate(-15deg); }
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .todo-item:hover {
+            background-color: var(--bg-hover);
+            transform: translateX(4px);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .todo-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .todo-item.completed .todo-checkbox {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .todo-checkbox svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .todo-item.completed .todo-checkbox svg {
+            opacity: 1;
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 0.9375rem;
+            color: var(--text-primary);
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .todo-item:hover .todo-actions {
+            opacity: 1;
+        }
+
+        .todo-action-btn {
+            background: none;
+            border: none;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .todo-action-btn:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .todo-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+
+        .todo-stat {
+            text-align: center;
+        }
+
+        .todo-stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .todo-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 导出模态框 */
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .export-option {
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+
+        .export-option:hover {
+            border-color: var(--primary-color);
+            background-color: var(--bg-hover);
+        }
+
+        .export-option svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 8px;
+        }
+
+        .export-option-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* AI图像生成工具样式 */
+        .ai-image-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ai-prompt-input {
+            margin-bottom: 20px;
+        }
+
+        .ai-prompt-input textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .ai-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ai-option-group {
+            background-color: var(--bg-dark);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .ai-option-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .ai-style-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ai-style-tag {
+            padding: 6px 12px;
+            background-color: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+        }
+
+        .ai-style-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--text-primary);
+        }
+
+        .ai-style-tag.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .ai-image-result {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .ai-image-preview {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .ai-image-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .ai-generating {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px;
+        }
+
+        .ai-generating-spinner {
+            width: 64px;
+            height: 64px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        .ai-generating-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* 图表工具样式 */
+        .charts-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .chart-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .chart-canvas {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .stat-card-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* 快捷键提示 */
+        .shortcuts-panel {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 500;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shortcuts-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .shortcuts-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 0;
+            font-size: 0.8125rem;
+        }
+
+        .shortcut-key {
+            background-color: var(--bg-hover);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .shortcut-desc {
+            color: var(--text-secondary);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1 class="title">🍅 专注番茄钟</h1>
-        <p class="subtitle">保持专注，高效学习</p>
-
-        <div class="phase-indicator focus" id="phaseIndicator">专注中</div>
-
-        <div class="timer-display">
-            <div class="timer-circle focus" id="timerCircle">
-                <svg class="timer-progress focus" id="timerProgress" viewBox="0 0 100 100">
-                    <circle id="progressCircle" cx="50" cy="50" r="45"
-                            stroke-dasharray="283" stroke-dashoffset="0"/>
+    <!-- 侧边导航 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">多功能工作台</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-tool="pomodoro">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
                 </svg>
-                <div>
-                    <div class="timer-text" id="timerText">25:00</div>
-                    <div class="timer-label" id="timerLabel">专注时间</div>
+                <span>番茄钟</span>
+            </div>
+            <div class="nav-item" data-tool="todo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="9" y1="9" x2="15" y2="9"/>
+                    <line x1="9" y1="13" x2="15" y2="13"/>
+                    <line x1="9" y1="17" x2="15" y2="17"/>
+                </svg>
+                <span>待办清单</span>
+            </div>
+            <div class="nav-item" data-tool="ai-image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>AI图像生成</span>
+            </div>
+            <div class="nav-item" data-tool="charts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="16"/>
+                </svg>
+                <span>数据图表</span>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-sm w-full" onclick="showExportModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                导出数据
+            </button>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部工具栏 -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <h2 class="tool-title" id="toolTitle">专注番茄钟</h2>
+                <span class="tool-badge" id="toolBadge">高效专注</span>
+            </div>
+            <div class="top-bar-right">
+                <button class="btn btn-secondary" onclick="showSettings()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    设置
+                </button>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <div class="page-container" id="pageContent">
+            <!-- 番茄钟工具 -->
+            <div id="pomodoro-tool" class="card">
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle" id="pomodoroTimer">
+                            <div class="timer-content">
+                                <div class="timer-text" id="timerText">25:00</div>
+                                <div class="timer-label" id="timerLabel">专注时间</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pomodoro-controls">
+                        <button class="btn btn-primary" id="startBtn">开始</button>
+                        <button class="btn btn-secondary" id="pauseBtn" style="display: none;">暂停</button>
+                        <button class="btn btn-secondary" id="resetBtn">重置</button>
+                    </div>
+                    <div class="pomodoro-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="todayCount">0</div>
+                            <div class="stat-label">今日完成</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalCount">0</div>
+                            <div class="stat-label">累计完成</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+    </main>
 
-        <div class="controls">
-            <button class="btn btn-primary" id="startBtn">开始</button>
-            <button class="btn btn-secondary" id="pauseBtn" style="display: none;">暂停</button>
-            <button class="btn btn-reset" id="resetBtn">重置</button>
-        </div>
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <span class="loading-text" id="loadingText">加载中...</span>
+    </div>
 
-        <div class="message" id="message"></div>
+    <!-- 消息提示容器 -->
+    <div class="toast-container" id="toastContainer"></div>
 
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-value" id="todayCount">0</div>
-                <div class="stat-label">今日完成</div>
+    <!-- 导出模态框 -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">导出数据</h3>
+                <button class="modal-close" onclick="hideExportModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
             </div>
-            <div class="stat-item">
-                <div class="stat-value" id="totalCount">0</div>
-                <div class="stat-label">累计完成</div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">选择导出格式：</p>
+                <div class="export-options">
+                    <div class="export-option" onclick="exportData('csv')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <div class="export-option-label">CSV</div>
+                    </div>
+                    <div class="export-option" onclick="exportData('json')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <div class="export-option-label">JSON</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideExportModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">设置</h3>
+                <button class="modal-close" onclick="hideSettings()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">专注时长（分钟）</label>
+                    <input type="number" class="form-control" id="focusDuration" value="25" min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">休息时长（分钟）</label>
+                    <input type="number" class="form-control" id="breakDuration" value="5" min="1" max="60">
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="soundEnabled" checked>
+                    <label class="form-check-label" for="soundEnabled">启用提示音</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideSettings()">取消</button>
+                <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
             </div>
         </div>
     </div>
 
     <script>
-        // 配置常量
-        const FOCUS_TIME = 25 * 60;  // 25分钟（秒）
-        const BREAK_TIME = 5 * 60;    // 5分钟（秒）
-        const CIRCUMFERENCE = 2 * Math.PI * 45;  // 进度圈周长
+        // 当前活跃工具
+        let activeTool = 'pomodoro';
 
-        // 状态变量
-        let isRunning = false;
-        let isFocusPhase = true;
-        let timeRemaining = FOCUS_TIME;
-        let timerInterval = null;
-        let todayDate = new Date().toDateString();
+        // 工具配置
+        const tools = {
+            pomodoro: { title: '专注番茄钟', badge: '高效专注', icon: 'timer' },
+            todo: { title: '待办清单', badge: '任务管理', icon: 'list' },
+            'ai-image': { title: 'AI图像生成', badge: '创意设计', icon: 'image' },
+            charts: { title: '数据图表', badge: '可视化分析', icon: 'bar-chart' }
+        };
 
-        // DOM元素
-        const timerText = document.getElementById('timerText');
-        const timerLabel = document.getElementById('timerLabel');
-        const timerCircle = document.getElementById('timerCircle');
-        const progressCircle = document.getElementById('progressCircle');
-        const phaseIndicator = document.getElementById('phaseIndicator');
-        const startBtn = document.getElementById('startBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const todayCountEl = document.getElementById('todayCount');
-        const totalCountEl = document.getElementById('totalCount');
-        const messageEl = document.getElementById('message');
-        const body = document.body;
+        // AI图像生成状态
+        let aiImageState = {
+            isGenerating: false,
+            selectedStyle: 'realistic',
+            imageResult: null
+        };
+
+        // 图像风格选项
+        const imageStyles = [
+            { id: 'realistic', label: '写实风格' },
+            { id: 'cartoon', label: '卡通风格' },
+            { id: 'abstract', label: '抽象艺术' },
+            { id: 'oil-painting', label: '油画风格' },
+            { id: 'watercolor', label: '水彩风格' },
+            { id: 'pixel-art', label: '像素艺术' }
+        ];
+
+        // 番茄钟状态
+        let pomodoroState = {
+            isRunning: false,
+            isFocusPhase: true,
+            timeRemaining: 25 * 60,
+            focusDuration: 25 * 60,
+            breakDuration: 5 * 60,
+            todayCount: 0,
+            totalCount: 0,
+            soundEnabled: true
+        };
+
+        let pomodoroTimer = null;
+
+        // 待办清单数据
+        let todos = [];
 
         // 初始化
         function init() {
-            loadStats();
-            updateDisplay();
-            updateProgress();
-
-            // 检查日期是否变化
-            checkDateChange();
+            // 加载番茄钟数据
+            loadPomodoroData();
+            
+            // 加载待办数据
+            loadTodos();
+            
+            // 加载设置
+            loadSettings();
+            
+            // 绑定导航事件
+            bindNavigationEvents();
+            
+            // 绑定番茄钟事件
+            bindPomodoroEvents();
+            
+            // 更新显示
+            updatePomodoroDisplay();
         }
 
-        // 加载统计数据
-        function loadStats() {
-            const stats = getStats();
-
-            // 检查是否是今天
-            if (stats.lastDate !== todayDate) {
-                stats.todayCount = 0;
-                stats.lastDate = todayDate;
-                saveStats(stats);
+        // 加载番茄钟数据
+        function loadPomodoroData() {
+            const today = new Date().toDateString();
+            const stored = localStorage.getItem('pomodoroData');
+            
+            if (stored) {
+                const data = JSON.parse(stored);
+                if (data.lastDate !== today) {
+                    data.todayCount = 0;
+                    data.lastDate = today;
+                }
+                pomodoroState.todayCount = data.todayCount || 0;
+                pomodoroState.totalCount = data.totalCount || 0;
+                pomodoroState.lastDate = today;
             }
-
-            todayCountEl.textContent = stats.todayCount;
-            totalCountEl.textContent = stats.totalCount;
         }
 
-        // 获取统计数据
-        function getStats() {
-            const defaultStats = {
-                todayCount: 0,
-                totalCount: 0,
-                lastDate: todayDate
+        // 保存番茄钟数据
+        function savePomodoroData() {
+            localStorage.setItem('pomodoroData', JSON.stringify({
+                todayCount: pomodoroState.todayCount,
+                totalCount: pomodoroState.totalCount,
+                lastDate: new Date().toDateString()
+            }));
+        }
+
+        // 加载待办数据
+        function loadTodos() {
+            const stored = localStorage.getItem('todos');
+            if (stored) {
+                todos = JSON.parse(stored);
+            } else {
+                // 初始化示例数据
+                todos = [
+                    { id: 1, text: '完成项目文档', completed: false },
+                    { id: 2, text: '学习新技能', completed: false },
+                    { id: 3, text: '整理工作空间', completed: true }
+                ];
+                saveTodos();
+            }
+        }
+
+        // 保存待办数据
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        // 加载设置
+        function loadSettings() {
+            const stored = localStorage.getItem('workbenchSettings');
+            if (stored) {
+                const settings = JSON.parse(stored);
+                pomodoroState.focusDuration = (settings.focusDuration || 25) * 60;
+                pomodoroState.breakDuration = (settings.breakDuration || 5) * 60;
+                pomodoroState.soundEnabled = settings.soundEnabled !== false;
+                
+                document.getElementById('focusDuration').value = settings.focusDuration || 25;
+                document.getElementById('breakDuration').value = settings.breakDuration || 5;
+                document.getElementById('soundEnabled').checked = pomodoroState.soundEnabled;
+            }
+        }
+
+        // 保存设置
+        function saveSettings() {
+            const settings = {
+                focusDuration: parseInt(document.getElementById('focusDuration').value) || 25,
+                breakDuration: parseInt(document.getElementById('breakDuration').value) || 5,
+                soundEnabled: document.getElementById('soundEnabled').checked
             };
+            
+            localStorage.setItem('workbenchSettings', JSON.stringify(settings));
+            
+            pomodoroState.focusDuration = settings.focusDuration * 60;
+            pomodoroState.breakDuration = settings.breakDuration * 60;
+            pomodoroState.soundEnabled = settings.soundEnabled;
+            
+            if (!pomodoroState.isRunning) {
+                pomodoroState.timeRemaining = pomodoroState.isFocusPhase 
+                    ? pomodoroState.focusDuration 
+                    : pomodoroState.breakDuration;
+                updatePomodoroDisplay();
+            }
+            
+            hideSettings();
+            showToast('设置已保存', 'success');
+        }
 
-            try {
-                const stored = localStorage.getItem('pomodoroStats');
-                return stored ? JSON.parse(stored) : defaultStats;
-            } catch {
-                return defaultStats;
+        // 绑定导航事件
+        function bindNavigationEvents() {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const tool = item.dataset.tool;
+                    switchTool(tool);
+                });
+            });
+        }
+
+        // 切换工具
+        function switchTool(tool) {
+            if (activeTool === tool) return;
+            
+            showLoading('切换工具中...');
+            
+            setTimeout(() => {
+                // 更新导航状态
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector(`[data-tool="${tool}"]`).classList.add('active');
+                
+                // 更新标题
+                document.getElementById('toolTitle').textContent = tools[tool].title;
+                document.getElementById('toolBadge').textContent = tools[tool].badge;
+                
+                // 加载对应工具页面
+                loadToolPage(tool);
+                
+                activeTool = tool;
+                hideLoading();
+            }, 300);
+        }
+
+        // 加载工具页面
+        function loadToolPage(tool) {
+            const content = document.getElementById('pageContent');
+            
+            if (tool === 'pomodoro') {
+                content.innerHTML = `
+                    <div id="pomodoro-tool" class="card">
+                        <div class="pomodoro-container">
+                            <div class="timer-display">
+                                <div class="timer-circle" id="pomodoroTimer">
+                                    <div class="timer-content">
+                                        <div class="timer-text" id="timerText">${formatTime(pomodoroState.timeRemaining)}</div>
+                                        <div class="timer-label" id="timerLabel">${pomodoroState.isFocusPhase ? '专注时间' : '休息时间'}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pomodoro-controls">
+                                <button class="btn btn-primary" id="startBtn">${pomodoroState.isRunning ? '继续' : '开始'}</button>
+                                <button class="btn btn-secondary" id="pauseBtn" style="display: ${pomodoroState.isRunning ? 'inline-block' : 'none'};">暂停</button>
+                                <button class="btn btn-secondary" id="resetBtn">重置</button>
+                            </div>
+                            <div class="pomodoro-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="todayCount">${pomodoroState.todayCount}</div>
+                                    <div class="stat-label">今日完成</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalCount">${pomodoroState.totalCount}</div>
+                                    <div class="stat-label">累计完成</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                bindPomodoroEvents();
+            } else if (tool === 'todo') {
+                renderTodoPage();
+            } else if (tool === 'ai-image') {
+                renderAiImagePage();
+            } else if (tool === 'charts') {
+                renderChartsPage();
             }
         }
 
-        // 保存统计数据
-        function saveStats(stats) {
-            try {
-                localStorage.setItem('pomodoroStats', JSON.stringify(stats));
-            } catch (e) {
-                console.warn('无法保存统计数据:', e);
-            }
+        // 渲染待办页面
+        function renderTodoPage() {
+            const content = document.getElementById('pageContent');
+            const completedCount = todos.filter(t => t.completed).length;
+            
+            content.innerHTML = `
+                <div id="todo-tool" class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">待办清单</h3>
+                        <button class="btn btn-primary btn-sm" onclick="showAddTodoModal()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            添加任务
+                        </button>
+                    </div>
+                    
+                    ${todos.length === 0 ? `
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <div class="empty-state-title">暂无待办任务</div>
+                            <div class="empty-state-desc">点击上方按钮添加第一个任务</div>
+                        </div>
+                    ` : `
+                        <ul class="todo-list" id="todoList">
+                            ${todos.map(todo => `
+                                <li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
+                                    <div class="todo-checkbox" onclick="toggleTodo(${todo.id})">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span class="todo-text">${todo.text}</span>
+                                    <div class="todo-actions">
+                                        <button class="todo-action-btn" onclick="editTodo(${todo.id})">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                        </button>
+                                        <button class="todo-action-btn" onclick="deleteTodo(${todo.id})">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                                <path d="M3 6h18"/>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        
+                        <div class="todo-stats">
+                            <div class="todo-stat">
+                                <div class="todo-stat-value" style="color: var(--text-primary);">${todos.length}</div>
+                                <div class="todo-stat-label">总任务</div>
+                            </div>
+                            <div class="todo-stat">
+                                <div class="todo-stat-value" style="color: var(--success-color);">${completedCount}</div>
+                                <div class="todo-stat-label">已完成</div>
+                            </div>
+                            <div class="todo-stat">
+                                <div class="todo-stat-value" style="color: var(--primary-color);">${todos.length - completedCount}</div>
+                                <div class="todo-stat-label">进行中</div>
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;}
         }
 
-        // 检查日期变化
-        function checkDateChange() {
-            const stats = getStats();
-            if (stats.lastDate !== todayDate) {
-                stats.todayCount = 0;
-                stats.lastDate = todayDate;
-                saveStats(stats);
-                todayCountEl.textContent = 0;
+        // 渲染AI图像生成页面
+        function renderAiImagePage() {
+            const content = document.getElementById('pageContent');
+            
+            content.innerHTML = `
+                <div id="ai-image-tool" class="card">
+                    <div class="ai-image-container">
+                        <div class="card-header">
+                            <h3 class="card-title">AI图像生成</h3>
+                        </div>
+                        
+                        <div class="ai-prompt-input">
+                            <label class="form-label">输入图像描述</label>
+                            <textarea class="form-control" id="aiPrompt" placeholder="请描述您想要生成的图像，例如：一片美丽的海滩，金色的夕阳，海浪轻轻拍打着沙滩，远处有帆船..."></textarea>
+                        </div>
+                        
+                        <div class="ai-options">
+                            <div class="ai-option-group">
+                                <div class="ai-option-label">选择风格</div>
+                                <div class="ai-style-options" id="aiStyleOptions">
+                                    ${imageStyles.map(style => `
+                                        <span class="ai-style-tag ${aiImageState.selectedStyle === style.id ? 'active' : ''}" 
+                                              data-style="${style.id}" onclick="selectStyle('${style.id}')">
+                                            ${style.label}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="generateBtn" onclick="generateImage()" style="width: 100%;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M12 20h9"/>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                            </svg>
+                            ${aiImageState.isGenerating ? '生成中...' : '生成图像'}
+                        </button>
+                        
+                        <div class="ai-image-result" id="aiImageResult">
+                            ${aiImageState.isGenerating ? `
+                                <div class="ai-generating">
+                                    <div class="ai-generating-spinner"></div>
+                                    <div class="ai-generating-text">AI正在创作中，请稍候...</div>
+                                </div>
+                            ` : aiImageState.imageResult ? `
+                                <img src="${aiImageState.imageResult}" alt="生成的图像" class="ai-image-preview">
+                                <div class="ai-image-actions">
+                                    <button class="btn btn-secondary" onclick="downloadImage()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7 10 12 15 17 10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                        下载图像
+                                    </button>
+                                    <button class="btn btn-primary" onclick="generateImage()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                            <path d="M23 4L12 14.01l-3-3"/>
+                                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                        </svg>
+                                        重新生成
+                                    </button>
+                                </div>
+                            ` : `
+                                <div class="empty-state">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    <div class="empty-state-title">开始创作</div>
+                                    <div class="empty-state-desc">输入描述并选择风格，点击生成按钮创建您的AI图像</div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 选择风格
+        function selectStyle(styleId) {
+            aiImageState.selectedStyle = styleId;
+            document.querySelectorAll('.ai-style-tag').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            document.querySelector(`[data-style="${styleId}"]`).classList.add('active');
+        }
+
+        // 生成图像
+        function generateImage() {
+            const prompt = document.getElementById('aiPrompt').value.trim();
+            if (!prompt) {
+                showToast('请输入图像描述', 'warning');
+                return;
             }
+            
+            aiImageState.isGenerating = true;
+            renderAiImagePage();
+            
+            setTimeout(() => {
+                const styleKeywords = {
+                    'realistic': 'photorealistic, ultra detailed, high quality',
+                    'cartoon': 'cartoon style, anime, colorful, cute',
+                    'abstract': 'abstract art, modern, creative, artistic',
+                    'oil-painting': 'oil painting, classic art, brush strokes',
+                    'watercolor': 'watercolor painting, soft, delicate',
+                    'pixel-art': 'pixel art, retro, 8-bit, nostalgic'
+                };
+                
+                const fullPrompt = `${prompt}, ${styleKeywords[aiImageState.selectedStyle]}`;
+                const encodedPrompt = encodeURIComponent(fullPrompt);
+                
+                aiImageState.imageResult = `https://neeko-copilot.bytedance.net/api/text2image?prompt=${encodedPrompt}&image_size=landscape_16_9`;
+                aiImageState.isGenerating = false;
+                renderAiImagePage();
+                showToast('图像生成完成！', 'success');
+            }, 2000);
+        }
+
+        // 下载图像
+        function downloadImage() {
+            if (!aiImageState.imageResult) return;
+            
+            const link = document.createElement('a');
+            link.href = aiImageState.imageResult;
+            link.download = `ai-image-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('图像已下载', 'success');
+        }
+
+        // 渲染图表页面
+        function renderChartsPage() {
+            const content = document.getElementById('pageContent');
+            const completedTodos = todos.filter(t => t.completed).length;
+            const totalTodos = todos.length;
+            const completionRate = totalTodos > 0 ? Math.round((completedTodos / totalTodos) * 100) : 0;
+            
+            content.innerHTML = `
+                <div id="charts-tool" class="charts-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-value">${pomodoroState.totalCount}</div>
+                            <div class="stat-card-label">累计番茄钟</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-value">${pomodoroState.todayCount}</div>
+                            <div class="stat-card-label">今日完成</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-value">${totalTodos}</div>
+                            <div class="stat-card-label">总任务数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-value">${completionRate}%</div>
+                            <div class="stat-card-label">完成率</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">任务完成情况</h3>
+                        </div>
+                        <div id="taskChart" style="height: 300px;">
+                            <svg viewBox="0 0 400 300" style="width: 100%;">
+                                <rect x="50" y="50" width="150" height="200" fill="#334155" rx="4"/>
+                                <rect x="50" y="${300 - 50 - (completedTodos / Math.max(totalTodos, 1)) * 200}" 
+                                      width="150" height="${(completedTodos / Math.max(totalTodos, 1)) * 200}" 
+                                      fill="#10b981" rx="4"/>
+                                
+                                <rect x="200" y="50" width="150" height="200" fill="#334155" rx="4"/>
+                                <rect x="200" y="${300 - 50 - ((totalTodos - completedTodos) / Math.max(totalTodos, 1)) * 200}" 
+                                      width="150" height="${((totalTodos - completedTodos) / Math.max(totalTodos, 1)) * 200}" 
+                                      fill="#6366f1" rx="4"/>
+                                
+                                <text x="125" y="270" text-anchor="middle" fill="#94a3b8" font-size="14">已完成</text>
+                                <text x="325" y="270" text-anchor="middle" fill="#94a3b8" font-size="14">进行中</text>
+                                
+                                <text x="125" y="${300 - 50 - (completedTodos / Math.max(totalTodos, 1)) * 200 - 10}" 
+                                      text-anchor="middle" fill="white" font-size="16" font-weight="bold">${completedTodos}</text>
+                                <text x="325" y="${300 - 50 - ((totalTodos - completedTodos) / Math.max(totalTodos, 1)) * 200 - 10}" 
+                                      text-anchor="middle" fill="white" font-size="16" font-weight="bold">${totalTodos - completedTodos}</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">任务完成比例</h3>
+                        </div>
+                        <div id="pieChart" style="height: 300px; display: flex; justify-content: center; align-items: center;">
+                            <svg viewBox="0 0 300 300" style="width: 250px; height: 250px;">
+                                <circle cx="150" cy="150" r="100" fill="#334155"/>
+                                ${totalTodos > 0 ? `
+                                    <path d="M150,150 L150,50 A100,100 0 0,1 ${150 + 100 * Math.sin((completedTodos / totalTodos) * 2 * Math.PI)} ${150 - 100 * Math.cos((completedTodos / totalTodos) * 2 * Math.PI)} Z" 
+                                          fill="#10b981"/>
+                                ` : ''}
+                                <circle cx="150" cy="150" r="60" fill="#1e293b"/>
+                                <text x="150" y="145" text-anchor="middle" fill="#f1f5f9" font-size="24" font-weight="bold">${completionRate}%</text>
+                                <text x="150" y="170" text-anchor="middle" fill="#94a3b8" font-size="12">完成率</text>
+                            </svg>
+                            
+                            <div style="margin-left: 20px;">
+                                <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                                    <div style="width: 16px; height: 16px; background-color: #10b981; border-radius: 4px; margin-right: 8px;"></div>
+                                    <span style="color: #94a3b8;">已完成: ${completedTodos}</span>
+                                </div>
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 16px; height: 16px; background-color: #6366f1; border-radius: 4px; margin-right: 8px;"></div>
+                                    <span style="color: #94a3b8;">进行中: ${totalTodos - completedTodos}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">本周专注趋势</h3>
+                        </div>
+                        <div id="trendChart" style="height: 250px;">
+                            <svg viewBox="0 0 500 250" style="width: 100%;">
+                                <defs>
+                                    <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.3" />
+                                        <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                
+                                ${Array.from({ length: 7 }).map((_, i) => {
+                                    const dayNames = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+                                    const values = [3, 5, 2, 4, 6, 4, 5];
+                                    const x = 50 + i * 65;
+                                    const height = values[i] * 25;
+                                    const y = 200 - height;
+                                    return `
+                                        <line x1="${x}" y1="200" x2="${x}" y2="50" stroke="#334155" stroke-width="1" stroke-dasharray="4"/>
+                                        <rect x="${x - 20}" y="${y}" width="40" height="${height}" fill="#6366f1" rx="4"/>
+                                        <text x="${x}" y="220" text-anchor="middle" fill="#94a3b8" font-size="12">${dayNames[i]}</text>
+                                        <text x="${x}" y="${y - 8}" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="bold">${values[i]}</text>
+                                    `;
+                                }).join('')}
+                                
+                                <line x1="50" y1="200" x2="490" y2="200" stroke="#334155" stroke-width="2"/>
+                                <text x="20" y="205" fill="#94a3b8" font-size="12">番茄钟</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 绑定番茄钟事件
+        function bindPomodoroEvents() {
+            document.getElementById('startBtn').addEventListener('click', startPomodoro);
+            document.getElementById('pauseBtn').addEventListener('click', pausePomodoro);
+            document.getElementById('resetBtn').addEventListener('click', resetPomodoro);
         }
 
         // 格式化时间
@@ -395,174 +1764,420 @@
             return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
         }
 
-        // 更新显示
-        function updateDisplay() {
-            timerText.textContent = formatTime(timeRemaining);
-
-            if (isFocusPhase) {
-                timerLabel.textContent = '专注时间';
-                phaseIndicator.textContent = '专注中';
-                phaseIndicator.className = 'phase-indicator focus';
-                timerCircle.className = 'timer-circle focus';
-                progressCircle.parentElement.className = 'timer-progress focus';
-            } else {
-                timerLabel.textContent = '休息时间';
-                phaseIndicator.textContent = '休息中';
-                phaseIndicator.className = 'phase-indicator break';
-                timerCircle.className = 'timer-circle break';
-                progressCircle.parentElement.className = 'timer-progress break';
-            }
+        // 更新番茄钟显示
+        function updatePomodoroDisplay() {
+            document.getElementById('timerText').textContent = formatTime(pomodoroState.timeRemaining);
+            document.getElementById('timerLabel').textContent = pomodoroState.isFocusPhase ? '专注时间' : '休息时间';
+            document.getElementById('todayCount').textContent = pomodoroState.todayCount;
+            document.getElementById('totalCount').textContent = pomodoroState.totalCount;
         }
 
-        // 更新进度条
-        function updateProgress() {
-            const totalTime = isFocusPhase ? FOCUS_TIME : BREAK_TIME;
-            const progress = (totalTime - timeRemaining) / totalTime;
-            const offset = CIRCUMFERENCE * (1 - progress);
-            progressCircle.style.strokeDasharray = CIRCUMFERENCE;
-            progressCircle.style.strokeDashoffset = offset;
-        }
-
-        // 开始计时
-        function startTimer() {
-            if (isRunning) return;
-
-            isRunning = true;
-            startBtn.style.display = 'none';
-            pauseBtn.style.display = 'inline-block';
-            timerCircle.classList.add('running');
-
-            timerInterval = setInterval(() => {
-                timeRemaining--;
-                updateDisplay();
-                updateProgress();
-
-                if (timeRemaining <= 0) {
+        // 开始番茄钟
+        function startPomodoro() {
+            if (pomodoroState.isRunning) return;
+            
+            pomodoroState.isRunning = true;
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.getElementById('pomodoroTimer').classList.add('running');
+            
+            pomodoroTimer = setInterval(() => {
+                pomodoroState.timeRemaining--;
+                updatePomodoroDisplay();
+                
+                if (pomodoroState.timeRemaining <= 0) {
                     completePhase();
                 }
             }, 1000);
         }
 
-        // 暂停计时
-        function pauseTimer() {
-            if (!isRunning) return;
-
-            isRunning = false;
-            clearInterval(timerInterval);
-            startBtn.style.display = 'inline-block';
-            pauseBtn.style.display = 'none';
-            timerCircle.classList.remove('running');
+        // 暂停番茄钟
+        function pausePomodoro() {
+            if (!pomodoroState.isRunning) return;
+            
+            pomodoroState.isRunning = false;
+            clearInterval(pomodoroTimer);
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('pomodoroTimer').classList.remove('running');
         }
 
-        // 重置计时
-        function resetTimer() {
-            pauseTimer();
-            isFocusPhase = true;
-            timeRemaining = FOCUS_TIME;
-            updateDisplay();
-            updateProgress();
-            body.classList.remove('rest-mode');
-            hideMessage();
+        // 重置番茄钟
+        function resetPomodoro() {
+            pausePomodoro();
+            pomodoroState.isFocusPhase = true;
+            pomodoroState.timeRemaining = pomodoroState.focusDuration;
+            updatePomodoroDisplay();
         }
 
         // 完成阶段
         function completePhase() {
-            pauseTimer();
-            playNotification();
-
-            if (isFocusPhase) {
-                // 完成专注阶段
-                const stats = getStats();
-                stats.todayCount++;
-                stats.totalCount++;
-                saveStats(stats);
-                todayCountEl.textContent = stats.todayCount;
-                totalCountEl.textContent = stats.totalCount;
-
-                showMessage('太棒了！专注完成，休息一下吧！', 'success');
-                isFocusPhase = false;
-                timeRemaining = BREAK_TIME;
-                body.classList.add('rest-mode');
-            } else {
-                // 完成休息阶段
-                showMessage('休息结束！准备开始下一个番茄钟吧！', 'info');
-                isFocusPhase = true;
-                timeRemaining = FOCUS_TIME;
-                body.classList.remove('rest-mode');
+            pausePomodoro();
+            
+            if (pomodoroState.soundEnabled) {
+                playNotification();
             }
-
-            updateDisplay();
-            updateProgress();
-        }
-
-        // 显示消息
-        function showMessage(text, type) {
-            messageEl.textContent = text;
-            messageEl.className = 'message ' + type;
-        }
-
-        // 隐藏消息
-        function hideMessage() {
-            messageEl.className = 'message';
+            
+            if (pomodoroState.isFocusPhase) {
+                pomodoroState.todayCount++;
+                pomodoroState.totalCount++;
+                savePomodoroData();
+                
+                showToast('🎉 专注完成！休息一下吧', 'success');
+                
+                pomodoroState.isFocusPhase = false;
+                pomodoroState.timeRemaining = pomodoroState.breakDuration;
+            } else {
+                showToast('⏰ 休息结束！准备开始下一个番茄钟', 'info');
+                
+                pomodoroState.isFocusPhase = true;
+                pomodoroState.timeRemaining = pomodoroState.focusDuration;
+            }
+            
+            updatePomodoroDisplay();
         }
 
         // 播放提示音
         function playNotification() {
             try {
                 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioContext.createOscillator();
-                const gainNode = audioContext.createGain();
-
-                oscillator.connect(gainNode);
-                gainNode.connect(audioContext.destination);
-
-                oscillator.frequency.value = 800;
-                oscillator.type = 'sine';
-
-                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-
-                oscillator.start(audioContext.currentTime);
-                oscillator.stop(audioContext.currentTime + 0.5);
-
-                // 播放3次
-                setTimeout(() => {
-                    const osc2 = audioContext.createOscillator();
-                    const gain2 = audioContext.createGain();
-                    osc2.connect(gain2);
-                    gain2.connect(audioContext.destination);
-                    osc2.frequency.value = 800;
-                    osc2.type = 'sine';
-                    gain2.gain.setValueAtTime(0.3, audioContext.currentTime);
-                    gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-                    osc2.start(audioContext.currentTime);
-                    osc2.stop(audioContext.currentTime + 0.5);
-                }, 200);
-
-                setTimeout(() => {
-                    const osc3 = audioContext.createOscillator();
-                    const gain3 = audioContext.createGain();
-                    osc3.connect(gain3);
-                    gain3.connect(audioContext.destination);
-                    osc3.frequency.value = 1000;
-                    osc3.type = 'sine';
-                    gain3.gain.setValueAtTime(0.3, audioContext.currentTime);
-                    gain3.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-                    osc3.start(audioContext.currentTime);
-                    osc3.stop(audioContext.currentTime + 0.5);
-                }, 400);
+                
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.value = 800 + i * 200;
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }, i * 200);
+                }
             } catch (e) {
                 console.warn('无法播放提示音:', e);
             }
         }
 
-        // 事件绑定
-        startBtn.addEventListener('click', startTimer);
-        pauseBtn.addEventListener('click', pauseTimer);
-        resetBtn.addEventListener('click', resetTimer);
+        // 显示添加待办模态框
+        function showAddTodoModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay active';
+            modal.innerHTML = `
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3 class="modal-title">添加任务</h3>
+                        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">任务内容</label>
+                            <input type="text" class="form-control" id="newTodoText" placeholder="请输入任务内容..." autofocus>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">取消</button>
+                        <button class="btn btn-primary" onclick="addTodo()">添加</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 添加待办
+        function addTodo() {
+            const text = document.getElementById('newTodoText').value.trim();
+            if (!text) return;
+            
+            const newTodo = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+            
+            todos.push(newTodo);
+            saveTodos();
+            renderTodoPage();
+            
+            document.querySelector('.modal-overlay').remove();
+            showToast('任务已添加', 'success');
+        }
+
+        // 切换待办状态
+        function toggleTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                saveTodos();
+                renderTodoPage();
+            }
+        }
+
+        // 编辑待办
+        function editTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            if (!todo) return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay active';
+            modal.innerHTML = `
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3 class="modal-title">编辑任务</h3>
+                        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">任务内容</label>
+                            <input type="text" class="form-control" id="editTodoText" value="${todo.text}" autofocus>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">取消</button>
+                        <button class="btn btn-primary" onclick="saveEditTodo(${id})">保存</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 保存编辑
+        function saveEditTodo(id) {
+            const text = document.getElementById('editTodoText').value.trim();
+            if (!text) return;
+            
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.text = text;
+                saveTodos();
+                renderTodoPage();
+            }
+            
+            document.querySelector('.modal-overlay').remove();
+            showToast('任务已更新', 'success');
+        }
+
+        // 删除待办
+        function deleteTodo(id) {
+            if (confirm('确定要删除这个任务吗？')) {
+                todos = todos.filter(t => t.id !== id);
+                saveTodos();
+                renderTodoPage();
+                showToast('任务已删除', 'info');
+            }
+        }
+
+        // 显示导出模态框
+        function showExportModal() {
+            document.getElementById('exportModal').classList.add('active');
+        }
+
+        // 隐藏导出模态框
+        function hideExportModal() {
+            document.getElementById('exportModal').classList.remove('active');
+        }
+
+        // 显示设置模态框
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        // 隐藏设置模态框
+        function hideSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        // 导出数据
+        function exportData(format) {
+            const data = {
+                pomodoro: {
+                    todayCount: pomodoroState.todayCount,
+                    totalCount: pomodoroState.totalCount,
+                    lastDate: new Date().toDateString()
+                },
+                todos: todos,
+                exportedAt: new Date().toISOString()
+            };
+            
+            let content, filename, type;
+            
+            if (format === 'csv') {
+                // 导出待办为CSV
+                content = 'ID,内容,状态\n';
+                todos.forEach(todo => {
+                    content += `${todo.id},"${todo.text}",${todo.completed ? '已完成' : '进行中'}\n`;
+                });
+                content += `\n番茄钟统计\n今日完成,${pomodoroState.todayCount}\n累计完成,${pomodoroState.totalCount}`;
+                filename = `workbench_data_${Date.now()}.csv`;
+                type = 'text/csv';
+            } else {
+                content = JSON.stringify(data, null, 2);
+                filename = `workbench_data_${Date.now()}.json`;
+                type = 'application/json';
+            }
+            
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            hideExportModal();
+            showToast(`数据已导出为 ${format.toUpperCase()} 格式`, 'success');
+        }
+
+        // 显示加载状态
+        function showLoading(text = '加载中...') {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        // 隐藏加载状态
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // 显示消息提示
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    ${type === 'success' ? '<polyline points="20 6 9 17 4 12"/>' : ''}
+                    ${type === 'error' ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>' : ''}
+                    ${type === 'warning' ? '<path d="M12 9v2m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>' : ''}
+                    ${type === 'info' ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="16" y1="12" x2="12" y2="12"/>' : ''}
+                </svg>
+                <span>${message}</span>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 键盘快捷键系统
+        const shortcuts = {
+            '1': { action: () => switchTool('pomodoro'), desc: '切换到番茄钟' },
+            '2': { action: () => switchTool('todo'), desc: '切换到待办清单' },
+            '3': { action: () => switchTool('ai-image'), desc: '切换到AI图像生成' },
+            '4': { action: () => switchTool('charts'), desc: '切换到数据图表' },
+            ' ': { action: () => { if (activeTool === 'pomodoro') togglePomodoro(); }, desc: '番茄钟开始/暂停' },
+            'r': { action: () => { if (activeTool === 'pomodoro') resetPomodoro(); }, desc: '番茄钟重置' },
+            'e': { action: () => showExportModal(), desc: '导出数据' },
+            's': { action: () => showSettings(), desc: '打开设置' },
+            '?': { action: () => toggleShortcutsPanel(), desc: '显示快捷键帮助' }
+        };
+
+        // 切换番茄钟开始/暂停
+        function togglePomodoro() {
+            if (pomodoroState.isRunning) {
+                pausePomodoro();
+            } else {
+                startPomodoro();
+            }
+        }
+
+        // 切换快捷键面板显示
+        function toggleShortcutsPanel() {
+            const panel = document.getElementById('shortcutsPanel');
+            if (panel) {
+                panel.remove();
+            } else {
+                showShortcutsPanel();
+            }
+        }
+
+        // 显示快捷键面板
+        function showShortcutsPanel() {
+            const panel = document.createElement('div');
+            panel.id = 'shortcutsPanel';
+            panel.className = 'shortcuts-panel';
+            
+            panel.innerHTML = `
+                <div class="shortcuts-title">键盘快捷键</div>
+                <ul class="shortcuts-list">
+                    ${Object.entries(shortcuts).map(([key, value]) => `
+                        <li class="shortcut-item">
+                            <span class="shortcut-desc">${value.desc}</span>
+                            <span class="shortcut-key">${key === ' ' ? 'Space' : key.toUpperCase()}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            
+            panel.addEventListener('click', () => panel.remove());
+            document.body.appendChild(panel);
+            
+            setTimeout(() => panel.remove(), 8000);
+        }
+
+        // 绑定键盘事件
+        function bindKeyboardEvents() {
+            document.addEventListener('keydown', (e) => {
+                const target = e.target;
+                const isInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
+                
+                if (isInput) return;
+                
+                const key = e.key.toLowerCase();
+                
+                if (shortcuts[key]) {
+                    e.preventDefault();
+                    shortcuts[key].action();
+                }
+            });
+        }
 
         // 初始化应用
-        init();
+        function init() {
+            // 加载番茄钟数据
+            loadPomodoroData();
+            
+            // 加载待办数据
+            loadTodos();
+            
+            // 加载设置
+            loadSettings();
+            
+            // 绑定导航事件
+            bindNavigationEvents();
+            
+            // 绑定番茄钟事件
+            bindPomodoroEvents();
+            
+            // 绑定键盘事件
+            bindKeyboardEvents();
+            
+            // 更新显示
+            updatePomodoroDisplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
