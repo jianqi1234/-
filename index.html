@@ -22,6 +22,16 @@
             --transition-slow: 0.5s ease;
         }
 
+        /* 浅色主题 */
+        [data-theme="light"] {
+            --bg-dark: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -1000,6 +1010,401 @@
         .shortcut-desc {
             color: var(--text-secondary);
         }
+
+        /* 记账工具样式 */
+        .accounting-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .accounting-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .accounting-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .accounting-card-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .accounting-card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .accounting-card-value.income {
+            color: var(--success-color);
+        }
+
+        .accounting-card-value.expense {
+            color: var(--danger-color);
+        }
+
+        .accounting-card-value.balance {
+            color: var(--primary-color);
+        }
+
+        .accounting-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .accounting-records {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .accounting-record {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color var(--transition-fast);
+        }
+
+        .accounting-record:last-child {
+            border-bottom: none;
+        }
+
+        .accounting-record:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .accounting-record-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accounting-record-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .accounting-record-details {
+            flex: 1;
+        }
+
+        .accounting-record-desc {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .accounting-record-meta {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+
+        .accounting-record-amount {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .accounting-record-amount.income {
+            color: var(--success-color);
+        }
+
+        .accounting-record-amount.expense {
+            color: var(--danger-color);
+        }
+
+        /* 简历页面样式 */
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .resume-header {
+            text-align: center;
+            padding: 48px 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .resume-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid white;
+        }
+
+        .resume-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .resume-title {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 16px;
+        }
+
+        .resume-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.875rem;
+        }
+
+        .resume-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resume-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .resume-section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resume-item {
+            margin-bottom: 16px;
+        }
+
+        .resume-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .resume-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .resume-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .resume-item-date {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .resume-item-subtitle {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .resume-item-desc {
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .resume-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .resume-skill-tag {
+            padding: 6px 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        /* 统计面板样式 */
+        .stats-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .stats-item {
+            text-align: center;
+            padding: 16px;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+        }
+
+        .stats-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .stats-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* 主题切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-primary);
+        }
+
+        /* 快捷操作区域 */
+        .quick-shortcuts {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 12px;
+        }
+
+        /* 快捷操作面板 */
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            padding: 8px 16px;
+            background-color: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-action-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* 导入/导出模态框增强 */
+        .data-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .data-option {
+            padding: 24px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .data-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+        }
+
+        .data-option svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .data-option-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .data-option-desc {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
     </style>
 </head>
 <body>
@@ -1025,6 +1430,13 @@
                 </svg>
                 <span>待办清单</span>
             </div>
+            <div class="nav-item" data-tool="accounting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>记账工具</span>
+            </div>
             <div class="nav-item" data-tool="ai-image">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
@@ -1040,6 +1452,13 @@
                     <line x1="6" y1="20" x2="6" y2="16"/>
                 </svg>
                 <span>数据图表</span>
+            </div>
+            <div class="nav-item" data-tool="resume">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>关于我</span>
             </div>
         </nav>
         <div class="sidebar-footer">
@@ -1119,7 +1538,7 @@
     <div class="modal-overlay" id="exportModal">
         <div class="modal">
             <div class="modal-header">
-                <h3 class="modal-title">导出数据</h3>
+                <h3 class="modal-title">数据管理</h3>
                 <button class="modal-close" onclick="hideExportModal()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
                         <line x1="18" y1="6" x2="6" y2="18"/>
@@ -1128,30 +1547,30 @@
                 </button>
             </div>
             <div class="modal-body">
-                <p style="color: var(--text-secondary); margin-bottom: 16px;">选择导出格式：</p>
-                <div class="export-options">
-                    <div class="export-option" onclick="exportData('csv')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">请选择操作：</p>
+                <div class="data-options">
+                    <div class="data-option" onclick="exportAllData(); hideExportModal();">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             <polyline points="7 10 12 15 17 10"/>
                             <line x1="12" y1="15" x2="12" y2="3"/>
                         </svg>
-                        <div class="export-option-label">CSV</div>
+                        <div class="data-option-title">导出数据</div>
+                        <div class="data-option-desc">将所有数据导出为JSON文件</div>
                     </div>
-                    <div class="export-option" onclick="exportData('json')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
+                    <div class="data-option" onclick="hideExportModal(); showImportModal();">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
                         </svg>
-                        <div class="export-option-label">JSON</div>
+                        <div class="data-option-title">导入数据</div>
+                        <div class="data-option-desc">从JSON文件恢复数据</div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="hideExportModal()">取消</button>
+                <button class="btn btn-secondary" onclick="hideExportModal()">关闭</button>
             </div>
         </div>
     </div>
@@ -1181,10 +1600,48 @@
                     <input type="checkbox" class="form-check-input" id="soundEnabled" checked>
                     <label class="form-check-label" for="soundEnabled">启用提示音</label>
                 </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="autoTheme">
+                    <label class="form-check-label" for="autoTheme">跟随系统主题</label>
+                </div>
             </div>
             <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="showStatsPanel()">使用统计</button>
                 <button class="btn btn-secondary" onclick="hideSettings()">取消</button>
                 <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+    </button>
+
+    <!-- 数据导入模态框 -->
+    <div class="modal-overlay" id="importModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">导入数据</h3>
+                <button class="modal-close" onclick="hideImportModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">选择JSON备份文件</label>
+                    <input type="file" class="form-control" id="importFile" accept=".json" onchange="handleImportFile()">
+                </div>
+                <div id="importPreview" style="margin-top: 16px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideImportModal()">取消</button>
+                <button class="btn btn-primary" id="confirmImportBtn" onclick="confirmImport()" disabled>确认导入</button>
             </div>
         </div>
     </div>
@@ -1197,15 +1654,43 @@
         const tools = {
             pomodoro: { title: '专注番茄钟', badge: '高效专注', icon: 'timer' },
             todo: { title: '待办清单', badge: '任务管理', icon: 'list' },
+            accounting: { title: '记账工具', badge: '收支管理', icon: 'wallet' },
             'ai-image': { title: 'AI图像生成', badge: '创意设计', icon: 'image' },
-            charts: { title: '数据图表', badge: '可视化分析', icon: 'bar-chart' }
+            charts: { title: '数据图表', badge: '可视化分析', icon: 'bar-chart' },
+            resume: { title: '关于我', badge: '个人简历', icon: 'user' }
         };
+
+        // 主题状态
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        let autoTheme = localStorage.getItem('autoTheme') === 'true';
 
         // AI图像生成状态
         let aiImageState = {
             isGenerating: false,
             selectedStyle: 'realistic',
             imageResult: null
+        };
+
+        // 记账工具状态
+        let accountingRecords = [];
+        let accountingCategories = {
+            income: [
+                { id: 'salary', label: '工资', icon: '💰' },
+                { id: 'bonus', label: '奖金', icon: '🎁' },
+                { id: 'investment', label: '投资收益', icon: '📈' },
+                { id: 'freelance', label: '自由职业', icon: '💼' },
+                { id: 'other-income', label: '其他收入', icon: '💵' }
+            ],
+            expense: [
+                { id: 'food', label: '餐饮', icon: '🍔' },
+                { id: 'transport', label: '交通', icon: '🚗' },
+                { id: 'shopping', label: '购物', icon: '🛍️' },
+                { id: 'entertainment', label: '娱乐', icon: '🎮' },
+                { id: 'housing', label: '住房', icon: '🏠' },
+                { id: 'health', label: '医疗', icon: '💊' },
+                { id: 'education', label: '教育', icon: '📚' },
+                { id: 'other-expense', label: '其他支出', icon: '📦' }
+            ]
         };
 
         // 图像风格选项
@@ -1332,6 +1817,16 @@
             pomodoroState.breakDuration = settings.breakDuration * 60;
             pomodoroState.soundEnabled = settings.soundEnabled;
             
+            // 保存主题跟随系统设置
+            autoTheme = document.getElementById('autoTheme').checked;
+            localStorage.setItem('autoTheme', autoTheme);
+            
+            if (autoTheme) {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                currentTheme = prefersDark ? 'dark' : 'light';
+            }
+            applyTheme(currentTheme);
+            
             if (!pomodoroState.isRunning) {
                 pomodoroState.timeRemaining = pomodoroState.isFocusPhase 
                     ? pomodoroState.focusDuration 
@@ -1413,13 +1908,26 @@
                     </div>
                 `;
                 bindPomodoroEvents();
+                recordToolUsage('pomodoro');
             } else if (tool === 'todo') {
                 renderTodoPage();
+                recordToolUsage('todo');
             } else if (tool === 'ai-image') {
                 renderAiImagePage();
+                recordToolUsage('ai-image');
             } else if (tool === 'charts') {
                 renderChartsPage();
+                recordToolUsage('charts');
+            } else if (tool === 'accounting') {
+                renderAccountingPage();
+                recordToolUsage('accounting');
+            } else if (tool === 'resume') {
+                renderResumePage();
+                recordToolUsage('resume');
             }
+            
+            // 更新快捷操作
+            updateQuickShortcuts();
         }
 
         // 渲染待办页面
@@ -1746,6 +2254,351 @@
                             </svg>
                         </div>
                     </div>
+                </div>}
+            `;
+        }
+
+        // 渲染记账页面
+        function renderAccountingPage() {
+            loadAccountingRecords();
+            const content = document.getElementById('pageContent');
+            const stats = calculateAccountingStats();
+            
+            content.innerHTML = `
+                <div id="accounting-tool" class="accounting-container">
+                    <div class="accounting-summary">
+                        <div class="accounting-card">
+                            <div class="accounting-card-label">总收入</div>
+                            <div class="accounting-card-value income">¥${stats.totalIncome.toFixed(2)}</div>
+                        </div>
+                        <div class="accounting-card">
+                            <div class="accounting-card-label">总支出</div>
+                            <div class="accounting-card-value expense">¥${stats.totalExpense.toFixed(2)}</div>
+                        </div>
+                        <div class="accounting-card">
+                            <div class="accounting-card-label">结余</div>
+                            <div class="accounting-card-value ${stats.balance >= 0 ? 'balance' : 'expense'}">¥${stats.balance.toFixed(2)}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card-header">
+                            <h3 class="card-title">添加记录</h3>
+                        </div>
+                        <div class="accounting-form">
+                            <div class="form-group">
+                                <label class="form-label">类型</label>
+                                <select class="form-control" id="recordType" onchange="updateCategoryOptions()">
+                                    <option value="expense">支出</option>
+                                    <option value="income">收入</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">金额</label>
+                                <input type="number" class="form-control" id="recordAmount" placeholder="0.00" step="0.01" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">分类</label>
+                                <select class="form-control" id="recordCategory"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">备注</label>
+                                <input type="text" class="form-control" id="recordNote" placeholder="添加备注...">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="addAccountingRecord()" style="width: 100%;">
+                            添加记录
+                        </button>
+                    </div>
+                    
+                    <div class="accounting-records">
+                        <div class="card-header" style="padding: 16px;">
+                            <h3 class="card-title">收支记录</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="clearAllRecords()">清空记录</button>
+                        </div>
+                        ${accountingRecords.length === 0 ? `
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                                <div class="empty-state-title">暂无记录</div>
+                                <div class="empty-state-desc">添加您的第一笔收支记录</div>
+                            </div>
+                        ` : accountingRecords.map(record => {
+                            const category = getCategoryById(record.type, record.category);
+                            return `
+                                <div class="accounting-record">
+                                    <div class="accounting-record-info">
+                                        <div class="accounting-record-icon" style="background-color: ${record.type === 'income' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'};">
+                                            ${category ? category.icon : '💰'}
+                                        </div>
+                                        <div class="accounting-record-details">
+                                            <div class="accounting-record-desc">${category ? category.label : record.category}</div>
+                                            <div class="accounting-record-meta">${record.note || ''} · ${formatDate(record.date)}</div>
+                                        </div>
+                                    </div>
+                                    <div class="accounting-record-amount ${record.type}">
+                                        ${record.type === 'income' ? '+' : '-'}¥${record.amount.toFixed(2)}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            
+            updateCategoryOptions();
+        }
+
+        // 获取分类信息
+        function getCategoryById(type, id) {
+            const categories = accountingCategories[type];
+            return categories ? categories.find(c => c.id === id) : null;
+        }
+
+        // 更新分类选项
+        function updateCategoryOptions() {
+            const type = document.getElementById('recordType').value;
+            const categorySelect = document.getElementById('recordCategory');
+            const categories = accountingCategories[type];
+            
+            categorySelect.innerHTML = categories.map(cat => `
+                <option value="${cat.id}">${cat.icon} ${cat.label}</option>
+            `).join('');
+        }
+
+        // 计算统计数据
+        function calculateAccountingStats() {
+            const stats = {
+                totalIncome: 0,
+                totalExpense: 0,
+                balance: 0
+            };
+            
+            accountingRecords.forEach(record => {
+                if (record.type === 'income') {
+                    stats.totalIncome += record.amount;
+                } else {
+                    stats.totalExpense += record.amount;
+                }
+            });
+            
+            stats.balance = stats.totalIncome - stats.totalExpense;
+            return stats;
+        }
+
+        // 添加记账记录
+        function addAccountingRecord() {
+            const type = document.getElementById('recordType').value;
+            const amount = parseFloat(document.getElementById('recordAmount').value);
+            const category = document.getElementById('recordCategory').value;
+            const note = document.getElementById('recordNote').value.trim();
+            
+            if (!amount || amount <= 0) {
+                showToast('请输入有效金额', 'warning');
+                return;
+            }
+            
+            const record = {
+                id: Date.now(),
+                type: type,
+                amount: amount,
+                category: category,
+                note: note,
+                date: new Date().toISOString()
+            };
+            
+            accountingRecords.unshift(record);
+            saveAccountingRecords();
+            renderAccountingPage();
+            showToast('记录已添加', 'success');
+        }
+
+        // 清空所有记录
+        function clearAllRecords() {
+            if (confirm('确定要清空所有记录吗？')) {
+                accountingRecords = [];
+                saveAccountingRecords();
+                renderAccountingPage();
+                showToast('记录已清空', 'info');
+            }
+        }
+
+        // 格式化日期
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return `${date.getMonth() + 1}/${date.getDate()} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        // 加载记账记录
+        function loadAccountingRecords() {
+            const stored = localStorage.getItem('accountingRecords');
+            if (stored) {
+                accountingRecords = JSON.parse(stored);
+            }
+        }
+
+        // 保存记账记录
+        function saveAccountingRecords() {
+            localStorage.setItem('accountingRecords', JSON.stringify(accountingRecords));
+        }
+
+        // 渲染简历页面
+        function renderResumePage() {
+            const content = document.getElementById('pageContent');
+            
+            content.innerHTML = `
+                <div id="resume-tool" class="resume-container">
+                    <div class="resume-header">
+                        <div class="resume-avatar">👤</div>
+                        <h1 class="resume-name">陈小明</h1>
+                        <p class="resume-title">全栈开发工程师</p>
+                        <div class="resume-contact">
+                            <div class="resume-contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                <span>chenxiaoming@email.com</span>
+                            </div>
+                            <div class="resume-contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <span>138-8888-8888</span>
+                            </div>
+                            <div class="resume-contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span>北京市朝阳区</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2 class="resume-section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            个人简介
+                        </h2>
+                        <p style="line-height: 1.8; color: var(--text-secondary);">
+                            拥有5年前后端开发经验，擅长Web应用全栈开发。对新技术充满热情，具备良好的团队协作能力和问题解决能力。热衷于开源社区贡献，业余时间开发了多个实用工具项目。
+                        </p>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2 class="resume-section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                            教育背景
+                        </h2>
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <div class="resume-item-title">北京理工大学</div>
+                                <div class="resume-item-date">2015 - 2019</div>
+                            </div>
+                            <div class="resume-item-subtitle">计算机科学与技术 · 学士学位</div>
+                            <div class="resume-item-desc">GPA 3.8/4.0，连续三年获得校级奖学金</div>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2 class="resume-section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                            工作经历
+                        </h2>
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <div class="resume-item-title">字节跳动</div>
+                                <div class="resume-item-date">2021 - 至今</div>
+                            </div>
+                            <div class="resume-item-subtitle">高级前端开发工程师</div>
+                            <div class="resume-item-desc">
+                                - 负责抖音创作者平台前端架构设计与开发<br>
+                                - 主导前端性能优化项目，页面加载速度提升40%<br>
+                                - 推动TypeScript在团队中的全面应用
+                            </div>
+                        </div>
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <div class="resume-item-title">阿里巴巴</div>
+                                <div class="resume-item-date">2019 - 2021</div>
+                            </div>
+                            <div class="resume-item-subtitle">前端开发工程师</div>
+                            <div class="resume-item-desc">
+                                - 参与淘宝商家后台管理系统开发<br>
+                                - 实现多个业务组件库，累计在公司内部被使用超过500次<br>
+                                - 获得年度优秀新人奖
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2 class="resume-section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            技能特长
+                        </h2>
+                        <div class="resume-skills">
+                            <span class="resume-skill-tag">JavaScript</span>
+                            <span class="resume-skill-tag">TypeScript</span>
+                            <span class="resume-skill-tag">React</span>
+                            <span class="resume-skill-tag">Vue.js</span>
+                            <span class="resume-skill-tag">Node.js</span>
+                            <span class="resume-skill-tag">Python</span>
+                            <span class="resume-skill-tag">MongoDB</span>
+                            <span class="resume-skill-tag">MySQL</span>
+                            <span class="resume-skill-tag">Docker</span>
+                            <span class="resume-skill-tag">Git</span>
+                            <span class="resume-skill-tag">Webpack</span>
+                            <span class="resume-skill-tag">Vite</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2 class="resume-section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/>
+                                <path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                                <path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/>
+                                <path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/>
+                                <path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/>
+                                <path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/>
+                                <path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/>
+                                <path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/>
+                            </svg>
+                            项目经验
+                        </h2>
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <div class="resume-item-title">多功能工作台</div>
+                                <div class="resume-item-date">2024</div>
+                            </div>
+                            <div class="resume-item-desc">
+                                基于Web技术开发的效率工具集合，包含番茄钟、待办清单、记账工具等多个实用功能。采用响应式设计，支持深浅主题切换，数据本地存储。
+                            </div>
+                        </div>
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <div class="resume-item-title">开源组件库</div>
+                                <div class="resume-item-date">2023</div>
+                            </div>
+                            <div class="resume-item-desc">
+                                个人维护的React组件库，包含50+高质量业务组件，GitHub Star 2.3k+，支持主题定制和按需加载。
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
         }
@@ -2004,47 +2857,6 @@
         }
 
         // 导出数据
-        function exportData(format) {
-            const data = {
-                pomodoro: {
-                    todayCount: pomodoroState.todayCount,
-                    totalCount: pomodoroState.totalCount,
-                    lastDate: new Date().toDateString()
-                },
-                todos: todos,
-                exportedAt: new Date().toISOString()
-            };
-            
-            let content, filename, type;
-            
-            if (format === 'csv') {
-                // 导出待办为CSV
-                content = 'ID,内容,状态\n';
-                todos.forEach(todo => {
-                    content += `${todo.id},"${todo.text}",${todo.completed ? '已完成' : '进行中'}\n`;
-                });
-                content += `\n番茄钟统计\n今日完成,${pomodoroState.todayCount}\n累计完成,${pomodoroState.totalCount}`;
-                filename = `workbench_data_${Date.now()}.csv`;
-                type = 'text/csv';
-            } else {
-                content = JSON.stringify(data, null, 2);
-                filename = `workbench_data_${Date.now()}.json`;
-                type = 'application/json';
-            }
-            
-            const blob = new Blob([content], { type: type });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            hideExportModal();
-            showToast(`数据已导出为 ${format.toUpperCase()} 格式`, 'success');
-        }
 
         // 显示加载状态
         function showLoading(text = '加载中...') {
@@ -2084,14 +2896,385 @@
         const shortcuts = {
             '1': { action: () => switchTool('pomodoro'), desc: '切换到番茄钟' },
             '2': { action: () => switchTool('todo'), desc: '切换到待办清单' },
-            '3': { action: () => switchTool('ai-image'), desc: '切换到AI图像生成' },
-            '4': { action: () => switchTool('charts'), desc: '切换到数据图表' },
+            '3': { action: () => switchTool('accounting'), desc: '切换到记账工具' },
+            '4': { action: () => switchTool('ai-image'), desc: '切换到AI图像生成' },
+            '5': { action: () => switchTool('charts'), desc: '切换到数据图表' },
+            '6': { action: () => switchTool('resume'), desc: '切换到关于我' },
             ' ': { action: () => { if (activeTool === 'pomodoro') togglePomodoro(); }, desc: '番茄钟开始/暂停' },
             'r': { action: () => { if (activeTool === 'pomodoro') resetPomodoro(); }, desc: '番茄钟重置' },
             'e': { action: () => showExportModal(), desc: '导出数据' },
             's': { action: () => showSettings(), desc: '打开设置' },
+            't': { action: () => toggleTheme(), desc: '切换主题' },
             '?': { action: () => toggleShortcutsPanel(), desc: '显示快捷键帮助' }
         };
+
+        // 主题切换功能
+        function toggleTheme() {
+            if (autoTheme) return;
+            
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        // 应用主题
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.innerHTML = theme === 'dark' 
+                    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+                    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+            }
+        }
+
+        // 初始化主题
+        function initTheme() {
+            if (autoTheme) {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                currentTheme = prefersDark ? 'dark' : 'light';
+            }
+            applyTheme(currentTheme);
+            
+            if (autoTheme) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    if (autoTheme) {
+                        currentTheme = e.matches ? 'dark' : 'light';
+                        applyTheme(currentTheme);
+                    }
+                });
+            }
+        }
+
+        // 更新快捷操作区域
+        function updateQuickShortcuts() {
+            const container = document.getElementById('quickShortcuts');
+            if (!container) return;
+            
+            const recentTools = getRecentTools();
+            
+            if (recentTools.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '<div class="quick-actions">';
+            recentTools.forEach(tool => {
+                const info = tools[tool];
+                if (info) {
+                    html += `
+                        <button class="quick-action-btn" onclick="switchTool('${tool}')" title="${info.title}">
+                            ${info.title}
+                        </button>
+                    `;
+                }
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // 获取最近使用的工具
+        function getRecentTools() {
+            const recent = [];
+            Object.keys(toolUsageStats).forEach(key => {
+                if (key.endsWith('_lastUsed')) {
+                    const tool = key.replace('_lastUsed', '');
+                    const lastUsed = toolUsageStats[key];
+                    if (lastUsed) {
+                        recent.push({ tool, lastUsed: new Date(lastUsed) });
+                    }
+                }
+            });
+            
+            recent.sort((a, b) => b.lastUsed - a.lastUsed);
+            return recent.slice(0, 3).map(r => r.tool);
+        }
+
+        // 工具使用记录
+        let toolUsageStats = JSON.parse(localStorage.getItem('toolUsageStats') || '{}');
+
+        // 记录工具使用
+        function recordToolUsage(tool) {
+            const today = new Date().toDateString();
+            const key = `${tool}_${today}`;
+            
+            toolUsageStats[key] = (toolUsageStats[key] || 0) + 1;
+            toolUsageStats[`${tool}_lastUsed`] = new Date().toISOString();
+            toolUsageStats[`${tool}_totalUsed`] = (toolUsageStats[`${tool}_totalUsed`] || 0) + 1;
+            
+            localStorage.setItem('toolUsageStats', JSON.stringify(toolUsageStats));
+        }
+
+        // 全局数据导出
+        function exportAllData() {
+            const data = {
+                version: '3.0',
+                exportedAt: new Date().toISOString(),
+                pomodoro: JSON.parse(localStorage.getItem('pomodoroData') || '{}'),
+                todos: JSON.parse(localStorage.getItem('todos') || '[]'),
+                accounting: JSON.parse(localStorage.getItem('accountingRecords') || '[]'),
+                settings: JSON.parse(localStorage.getItem('workbenchSettings') || '{}'),
+                theme: localStorage.getItem('theme'),
+                toolUsageStats: toolUsageStats
+            };
+            
+            const content = JSON.stringify(data, null, 2);
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `workbench_backup_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('数据已导出为JSON格式', 'success');
+        }
+
+        // 显示导入模态框
+        function showImportModal() {
+            document.getElementById('importModal').classList.add('active');
+            document.getElementById('importFile').value = '';
+            document.getElementById('importPreview').innerHTML = '';
+            document.getElementById('confirmImportBtn').disabled = true;
+        }
+
+        // 隐藏导入模态框
+        function hideImportModal() {
+            document.getElementById('importModal').classList.remove('active');
+        }
+
+        // 处理导入文件
+        function handleImportFile() {
+            const fileInput = document.getElementById('importFile');
+            const file = fileInput.files[0];
+            
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    let preview = '<div style="background: var(--bg-dark); padding: 16px; border-radius: 8px;">';
+                    preview += `<p style="margin-bottom: 8px;"><strong>备份版本:</strong> ${data.version || '未知'}</p>`;
+                    preview += `<p style="margin-bottom: 8px;"><strong>导出时间:</strong> ${new Date(data.exportedAt).toLocaleString()}</p>`;
+                    preview += `<p style="margin-bottom: 8px;"><strong>番茄钟记录:</strong> ${data.pomodoro?.totalCount || 0} 次</p>`;
+                    preview += `<p style="margin-bottom: 8px;"><strong>待办事项:</strong> ${data.todos?.length || 0} 条</p>`;
+                    preview += `<p style="margin-bottom: 0;"><strong>记账记录:</strong> ${data.accounting?.length || 0} 条</p>`;
+                    preview += '</div>';
+                    
+                    document.getElementById('importPreview').innerHTML = preview;
+                    document.getElementById('confirmImportBtn').disabled = false;
+                    
+                    window._importData = data;
+                } catch (error) {
+                    document.getElementById('importPreview').innerHTML = '<p style="color: var(--danger-color);">文件格式错误，无法解析</p>';
+                    document.getElementById('confirmImportBtn').disabled = true;
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // 确认导入
+        function confirmImport() {
+            if (!window._importData) return;
+            
+            const data = window._importData;
+            
+            if (confirm('导入将覆盖现有数据，是否继续？')) {
+                if (data.pomodoro) localStorage.setItem('pomodoroData', JSON.stringify(data.pomodoro));
+                if (data.todos) localStorage.setItem('todos', JSON.stringify(data.todos));
+                if (data.accounting) localStorage.setItem('accountingRecords', JSON.stringify(data.accounting));
+                if (data.settings) localStorage.setItem('workbenchSettings', JSON.stringify(data.settings));
+                if (data.theme) localStorage.setItem('theme', data.theme);
+                if (data.toolUsageStats) localStorage.setItem('toolUsageStats', JSON.stringify(data.toolUsageStats));
+                
+                loadPomodoroData();
+                loadTodos();
+                loadSettings();
+                loadAccountingRecords();
+                
+                if (data.theme) {
+                    currentTheme = data.theme;
+                    applyTheme(currentTheme);
+                }
+                
+                hideImportModal();
+                showToast('数据导入成功', 'success');
+                loadToolPage(activeTool);
+            }
+        }
+
+        // 显示使用统计面板
+        function showStatsPanel() {
+            if (!document.getElementById('statsModal')) {
+                createStatsModal();
+            }
+            const stats = getToolUsageStats();
+            let body = '<div class="stats-panel">';
+            body += '<div class="stats-header"><h3 class="stats-title">工具使用统计</h3></div>';
+            body += '<div class="stats-grid">';
+            
+            Object.keys(stats).forEach(tool => {
+                const stat = stats[tool];
+                const toolInfo = tools[tool] || { title: tool };
+                const lastUsed = stat.lastUsed ? new Date(stat.lastUsed).toLocaleDateString() : '从未使用';
+                
+                body += `
+                    <div class="stats-item">
+                        <div class="stats-value">${stat.totalUsed}</div>
+                        <div class="stats-label">${toolInfo.title}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">最后: ${lastUsed}</div>
+                    </div>
+                `;
+            });
+            
+            body += '</div></div>';
+            
+            // 添加待办统计
+            const todoStats = getTodoStats();
+            body += `
+                <div class="stats-panel" style="margin-top: 16px;">
+                    <div class="stats-header"><h3 class="stats-title">待办事项统计</h3></div>
+                    <div class="stats-grid">
+                        <div class="stats-item">
+                            <div class="stats-value">${todoStats.total}</div>
+                            <div class="stats-label">总任务数</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value" style="color: var(--success-color);">${todoStats.completed}</div>
+                            <div class="stats-label">已完成</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value" style="color: var(--warning-color);">${todoStats.pending}</div>
+                            <div class="stats-label">进行中</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value">${todoStats.completionRate}%</div>
+                            <div class="stats-label">完成率</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加记账统计
+            const accountingStats = getAccountingStats();
+            body += `
+                <div class="stats-panel" style="margin-top: 16px;">
+                    <div class="stats-header"><h3 class="stats-title">记账统计</h3></div>
+                    <div class="stats-grid">
+                        <div class="stats-item">
+                            <div class="stats-value" style="color: var(--success-color);">¥${accountingStats.totalIncome}</div>
+                            <div class="stats-label">总收入</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value" style="color: var(--danger-color);">¥${accountingStats.totalExpense}</div>
+                            <div class="stats-label">总支出</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value" style="color: ${accountingStats.balance >= 0 ? 'var(--primary-color)' : 'var(--danger-color)'};">¥${accountingStats.balance}</div>
+                            <div class="stats-label">结余</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-value">${accountingStats.recordCount}</div>
+                            <div class="stats-label">记录数</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('statsModalBody').innerHTML = body;
+            document.getElementById('statsModal').classList.add('active');
+        }
+
+        // 获取待办统计
+        function getTodoStats() {
+            const total = todos.length;
+            const completed = todos.filter(t => t.completed).length;
+            const pending = total - completed;
+            const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+            return { total, completed, pending, completionRate };
+        }
+
+        // 获取记账统计
+        function getAccountingStats() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            
+            accountingRecords.forEach(record => {
+                if (record.type === 'income') {
+                    totalIncome += record.amount;
+                } else {
+                    totalExpense += record.amount;
+                }
+            });
+            
+            return {
+                totalIncome: totalIncome.toFixed(2),
+                totalExpense: totalExpense.toFixed(2),
+                balance: (totalIncome - totalExpense).toFixed(2),
+                recordCount: accountingRecords.length
+            };
+        }
+
+        // 创建统计模态框
+        function createStatsModal() {
+            const modal = document.createElement('div');
+            modal.id = 'statsModal';
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3 class="modal-title">使用统计</h3>
+                        <button class="modal-close" onclick="document.getElementById('statsModal').classList.remove('active')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="statsModalBody">
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            return modal;
+        }
+
+        // 获取工具使用统计
+        function getToolUsageStats() {
+            const stats = {
+                pomodoro: { totalUsed: 0, lastUsed: null },
+                todo: { totalUsed: 0, lastUsed: null },
+                accounting: { totalUsed: 0, lastUsed: null },
+                'ai-image': { totalUsed: 0, lastUsed: null },
+                charts: { totalUsed: 0, lastUsed: null },
+                resume: { totalUsed: 0, lastUsed: null }
+            };
+            
+            Object.keys(toolUsageStats).forEach(key => {
+                if (key.endsWith('_totalUsed')) {
+                    const tool = key.replace('_totalUsed', '');
+                    if (stats[tool]) {
+                        stats[tool].totalUsed = toolUsageStats[key] || 0;
+                    }
+                } else if (key.endsWith('_lastUsed')) {
+                    const tool = key.replace('_lastUsed', '');
+                    if (stats[tool]) {
+                        stats[tool].lastUsed = toolUsageStats[key] || null;
+                    }
+                }
+            });
+            
+            return stats;
+        }
 
         // 切换番茄钟开始/暂停
         function togglePomodoro() {
@@ -2155,11 +3338,17 @@
 
         // 初始化应用
         function init() {
+            // 初始化主题
+            initTheme();
+            
             // 加载番茄钟数据
             loadPomodoroData();
             
             // 加载待办数据
             loadTodos();
+            
+            // 加载记账数据
+            loadAccountingRecords();
             
             // 加载设置
             loadSettings();
@@ -2175,6 +3364,20 @@
             
             // 更新显示
             updatePomodoroDisplay();
+            
+            // 更新快捷操作
+            updateQuickShortcuts();
+            
+            // 更新主题跟随系统选项
+            updateThemeSettings();
+        }
+
+        // 更新主题设置
+        function updateThemeSettings() {
+            const autoThemeCheckbox = document.getElementById('autoTheme');
+            if (autoThemeCheckbox) {
+                autoThemeCheckbox.checked = autoTheme;
+            }
         }
 
         document.addEventListener('DOMContentLoaded', init);
